@@ -1,14 +1,15 @@
 import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
 
-// https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
-  base: '/',
-  assetsInclude: ['**/*.svg', '**/*.avif'],
+  // Multi-page: unknown paths return a 404 in dev instead of falling back to index.html.
+  appType: 'mpa',
   build: {
-    outDir: 'dist',
-    assetsDir: 'assets',
-    sourcemap: true
-  }
+    rollupOptions: {
+      input: {
+        en: 'index.html',
+        pt: 'pt/index.html',
+        notFound: '404.html',
+      },
+    },
+  },
 })
