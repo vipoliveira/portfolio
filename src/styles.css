@@ -136,17 +136,16 @@ h1 {
   display: grid;
   grid-template-columns: var(--label-column) minmax(0, 1fr);
   gap: 32px;
+  align-items: baseline;
   padding: var(--section-space) 0;
   border-top: 1px solid var(--hairline);
 }
 
 .section h2 {
-  align-self: start;
   position: sticky;
   top: 24px;
   color: var(--muted);
   font: 400 13px/1.6 var(--font-mono);
-  padding-top: 3px;
 }
 
 h3 {
@@ -262,7 +261,6 @@ h3 {
 
   .section h2 {
     position: static;
-    padding-top: 0;
   }
 
   .contact > div {
