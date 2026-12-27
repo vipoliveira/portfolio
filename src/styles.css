@@ -1,0 +1,278 @@
+:root {
+  --paper: #FAFAF8;
+  --ink: #111110;
+  --muted: #5E5C55;
+  --hairline: #E6E4DE;
+  --accent: #A33F1C; /* Rationed: the vipoliveira labs link only. */
+
+  --font-sans: "Switzer", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --label-column: 160px;
+  --section-space: 56px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+html {
+  background: var(--paper);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  max-width: 768px; /* 720px column + 24px gutters */
+  margin: 0 auto;
+  padding: 0 24px;
+  color: var(--ink);
+  font: 400 17px/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h3 {
+  font-weight: 500;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: -9999px;
+  padding: 8px 12px;
+  background: var(--paper);
+}
+
+.skip-link:focus {
+  left: 24px;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 24px 0;
+  font-size: 15px;
+}
+
+.site-name {
+  padding: 8px 0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  color: var(--muted);
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 8px 0;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-name:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.site-nav [aria-current] {
+  color: var(--ink);
+}
+
+/* Hero */
+
+.hero {
+  padding: 72px 0 88px;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 2.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero p {
+  max-width: 34em;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* Sections: label column + content column */
+
+.section {
+  display: grid;
+  grid-template-columns: var(--label-column) minmax(0, 1fr);
+  gap: 32px;
+  padding: var(--section-space) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.section h2 {
+  align-self: start;
+  position: sticky;
+  top: 24px;
+  color: var(--muted);
+  font: 400 13px/1.6 var(--font-mono);
+  padding-top: 3px;
+}
+
+h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.entry p {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.entry h3 + p {
+  margin-top: 8px;
+}
+
+.entry .role {
+  margin-top: 2px;
+  font: 400 13px/1.6 var(--font-mono);
+}
+
+.entry .role + p {
+  margin-top: 10px;
+}
+
+.entries li + li {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+}
+
+.labs-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Two-column rows: credentials and contact */
+
+.rows > * {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 24px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.rows > :first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rows > :last-child {
+  padding-bottom: 0;
+}
+
+.rows .meta {
+  color: var(--muted);
+  font: 400 13px/1.6 var(--font-mono);
+}
+
+.contact > div {
+  grid-template-columns: 128px minmax(0, 1fr);
+}
+
+.contact dd {
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  padding: 24px 0 48px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font: 400 12px/1.6 var(--font-mono);
+}
+
+/* 404 */
+
+.not-found {
+  padding: 72px 0 88px;
+}
+
+.not-found p {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+.not-found a {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-space: 40px;
+  }
+
+  .site-header {
+    padding: 16px 0;
+  }
+
+  .hero,
+  .not-found {
+    padding: 40px 0 56px;
+  }
+
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .section h2 {
+    position: static;
+    padding-top: 0;
+  }
+
+  .contact > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
